@@ -1,0 +1,252 @@
+{
+  "WMS": {
+    "ECONOMY": {
+      "ACTION": "Actions",
+      "BONUS": "Bonus Actions",
+      "REACTION": "Reactions",
+      "ACTION_SHORT": "A",
+      "BONUS_SHORT": "BA",
+      "REACTION_SHORT": "R",
+      "ACTION_PLURAL": "actions",
+      "BONUS_PLURAL": "bonus actions",
+      "REACTION_PLURAL": "reactions",
+      "FREE": "Free"
+    },
+    "ROLES": {
+      "LIGHT": "Light attack",
+      "HEAVY": "Heavy attack",
+      "UTILITY": "Utility",
+      "REACTION": "Reaction",
+      "SIGNATURE": "Signature"
+    },
+    "ON_SAVE": {
+      "NONE": "no damage",
+      "HALF": "half damage"
+    },
+    "SETS": {
+      "LONGSWORD": "Longsword",
+      "GREATSWORD": "Greatsword",
+      "DUAL_BLADES": "Dual Blades",
+      "SPEAR_SHIELD": "Spear & Shield",
+      "HAMMER": "Hammer",
+      "GREAT_AXE": "Great Axe",
+      "BOW": "Bow",
+      "CROSSBOW": "Crossbow",
+      "CHARGE_BLADE": "Charge Blade"
+    },
+    "SETTINGS": {
+      "ACTION": {
+        "NAME": "Actions per turn",
+        "HINT": "How many actions each creature gets at the start of its turn."
+      },
+      "BONUS": {
+        "NAME": "Bonus actions per turn",
+        "HINT": "How many bonus actions each creature gets at the start of its turn."
+      },
+      "REACTION": {
+        "NAME": "Reactions",
+        "HINT": "How many reactions each creature gets back (see \"Reactions come back\")."
+      },
+      "REACTION_REFRESH": {
+        "NAME": "Reactions come back",
+        "HINT": "When a creature's reactions refill: at the start of its own turn (like D&D), or at the start of every round.",
+        "TURN": "At the start of its turn",
+        "ROUND": "At the start of each round"
+      },
+      "ENFORCE": {
+        "NAME": "Players can't overspend",
+        "HINT": "In combat, players can't use a move they don't have the actions for. The GM is always asked instead, and can go ahead anyway."
+      },
+      "TRACKER": {
+        "NAME": "Show action pips in the combat tracker",
+        "HINT": "Pips under each combatant for its remaining actions, bonus actions and reactions. Only changes your own screen."
+      }
+    },
+    "KEYBINDINGS": {
+      "OPEN": {
+        "NAME": "Open the Move Bar",
+        "HINT": "Opens the Move Bar for the selected token, or your own character."
+      }
+    },
+    "BAR": {
+      "TITLE": "Moves: {name}",
+      "OPEN": "Move Bar",
+      "NOT_IN_COMBAT": "Not in combat: moves roll, but no actions are counted.",
+      "UNEQUIPPED": "Not equipped",
+      "CHOOSE_SET": "Which move set this weapon uses",
+      "AUTO_SET": "Automatic ({name})",
+      "AUTO_NONE": "Automatic (none for this weapon)",
+      "NO_SET": "No moves",
+      "NO_MOVES": "This weapon has no move set. Pick one above.",
+      "NO_WEAPONS": "No weapons to show. Equip a weapon, or show unequipped ones.",
+      "SHOW_UNEQUIPPED": "Show {count} unequipped",
+      "HIDE_UNEQUIPPED": "Hide unequipped",
+      "KEYS_HINT": "Alt-click: advantage. Ctrl-click: disadvantage.",
+      "MODE": "Weapon mode",
+      "RESET": "Empty every resource and go back to the first mode",
+      "SPEND_ALL": "All {resource}"
+    },
+    "CARD": {
+      "TO_HIT": "to hit",
+      "DC": "DC",
+      "AC": "AC",
+      "NATURAL": "Natural",
+      "ADVANTAGE": "Advantage",
+      "DISADVANTAGE": "Disadvantage",
+      "TRIGGER": "Trigger:",
+      "NO_TARGET": "No target",
+      "RESULTS": {
+        "crit": "Critical hit!",
+        "hit": "Hit",
+        "miss": "Miss",
+        "rolled": "Rolled",
+        "fumble": "Natural 1"
+      },
+      "MISSED_ALL": "Every attack missed: no damage.",
+      "MOVE": "Move {feet} ft",
+      "ROLL_SAVE": "{ability} save, DC {dc}",
+      "ON_SAVE": "On a save:",
+      "APPLY_CONDITION": "Apply {condition}",
+      "CRIT_SPLIT": "Some targets took a critical hit: their damage is on the next card.",
+      "CRIT_DAMAGE": "critical damage for {names}",
+      "SPENT": "Spent {amount}.",
+      "MODE_CHANGE": "Now in {mode} mode."
+    },
+    "NOTIFY": {
+      "NOT_ENOUGH": "Not enough left for {move}: needs more {missing}.",
+      "USE_ANYWAY": "This move needs more {missing} than are left this turn. Use it anyway?",
+      "NO_SAVER": "Select the tokens that should make the save.",
+      "NO_TARGETS": "Select the tokens to apply it to (or target them before using the move).",
+      "CONDITION": "{condition}: {names}",
+      "WRONG_MODE": "only in {mode} mode.",
+      "NEED_RESOURCE": "needs {amount} {resource} (has {left}).",
+      "GM_ANYWAY": "Use it anyway? Its resources still only go down to 0.",
+      "NO_ACTOR": "Select a token, or assign yourself a character, first.",
+      "NOT_DND5E": "Weapon Move Sets 5e needs the D&D 5e system. It's turned on in a world using another system."
+    },
+    "EDITOR": {
+      "TITLE": "Weapon Move Sets",
+      "OPEN": "Edit move sets",
+      "MENU": {
+        "NAME": "Weapon move sets",
+        "LABEL": "Edit move sets",
+        "HINT": "Change the built-in move sets or make your own: each move's cost in actions, bonus actions and reactions, its attack, damage, save and condition."
+      },
+      "NEW": "New set",
+      "NEW_NAME": "New move set",
+      "COPY_NAME": "{name} (copy)",
+      "UNNAMED": "Unnamed move set",
+      "UNNAMED_MOVE": "Unnamed move",
+      "NAME": "Move set name",
+      "UNSAVED": "Unsaved changes",
+      "SAVE": "Save",
+      "SAVED": "Saved {name}.",
+      "REVERT": "Undo changes since the last save",
+      "DUPLICATE": "Make a copy",
+      "EXPORT": "Export as a file",
+      "IMPORT": "Import from a file",
+      "IMPORT_FAILED": "That file isn't a move set.",
+      "EMPTY": "Pick a move set on the left, or make a new one.",
+      "ADD": "Add a move:",
+      "UP": "Move up",
+      "DOWN": "Move down",
+      "TAGS": {
+        "BUILT_IN": "Built in",
+        "EDITED": "Edited",
+        "CUSTOM": "Yours",
+        "UNSAVED": "Unsaved"
+      },
+      "BUILT_IN_HINT": "A built-in set: your changes are saved as a copy in this world, and Reset puts it back as it came.",
+      "USED_BY": "{count} weapon(s) have picked this set by hand.",
+      "BASE_ITEMS": "Weapons that use it automatically",
+      "BASE_ITEMS_HINT": "dnd5e base weapon ids, separated by commas (hover for the list). A weapon can still pick another set in its Move Bar.",
+      "UNKNOWN_BASES": "Not dnd5e base weapons:",
+      "BASE_CLASH": "Already used by another set (the first set in name order wins): {list}",
+      "FORMULA_HINT": "Formulas can use @damage (the weapon's dice), @mod (its attack ability modifier), @prof (proficiency bonus, if proficient), @magic (its magical bonus) and anything in the character's roll data (@abilities.str.mod, @details.level ...). With weapon resources: @spent (what the move spent) and @res.<id> (what the weapon had), e.g. @damage + (@spent)d12.",
+      "BAD_FORMULA": "These formulas won't roll: {list}. Saved anyway.",
+      "NO_SAVE": "No save",
+      "NO_CONDITION": "None",
+      "ANY_MODE": "Any mode",
+      "NO_SWITCH": "Stays the same",
+      "NO_SPEND_ALL": "Nothing",
+      "MOVE_STATE": "Weapon resources and mode",
+      "RESOURCES": {
+        "TITLE": "Weapon resources and modes",
+        "HINT": "Charges, energy, phials ... that a weapon with this set builds and spends, and modes it switches between (like sword and axe). Each weapon keeps its own count and mode, from turn to turn, until the fight ends.",
+        "NEW": "Charge",
+        "ADD": "Add a resource",
+        "REMOVE": "Remove this resource",
+        "NAME": "Resource",
+        "MAX": "Maximum",
+        "ICON": "Icon",
+        "KEEP": "Keep after the fight",
+        "KEEP_HINT": "Normally a resource empties when the combat ends. Tick this to keep it.",
+        "ID_HINT": "Use this in formulas for how much the weapon has (before the move)."
+      },
+      "MODES": {
+        "ADD": "Add a mode",
+        "REMOVE": "Remove this mode",
+        "NAME": "Mode",
+        "START": "starts in this one",
+        "NEW": "New mode",
+        "FIRST": "Sword",
+        "SECOND": "Axe"
+      },
+      "WEAPON_TYPE": "The weapon's own",
+      "ICON": {
+        "TITLE": "Move icon",
+        "HINT": "A Font Awesome class, for example fa-solid fa-khanda or fa-solid fa-bolt."
+      },
+      "FIELDS": {
+        "NAME": "Move name",
+        "ROLE": "Kind of move",
+        "COST": "Cost",
+        "ATTACK": "Attack roll against AC",
+        "ATTACK_BONUS": "To-hit bonus",
+        "DAMAGE": "Damage",
+        "DAMAGE_TYPE": "Damage type",
+        "SAVE": "Saving throw",
+        "SAVE_DC": "Save DC",
+        "ON_SAVE": "On a save",
+        "CONDITION": "Condition",
+        "MOVE": "Moves you (ft)",
+        "RANGE": "Range",
+        "AREA": "Area",
+        "TRIGGER": "Trigger (reactions)",
+        "MODE": "Only in mode",
+        "SWITCH_TO": "Then switch to",
+        "GAIN": "Gain {resource}",
+        "SPEND": "Spend {resource}",
+        "SPEND_ALL": "Spend all of",
+        "SPEND_ALL_MIN": "At least",
+        "EFFECT": "Effect",
+        "DESCRIPTION": "Description"
+      },
+      "PLACEHOLDERS": {
+        "RANGE": "e.g. Reach, 60 ft",
+        "AREA": "e.g. 15 ft cone",
+        "TRIGGER": "e.g. A creature you can see attacks you.",
+        "EFFECT": "Anything else the table applies"
+      },
+      "DISCARD": {
+        "TITLE": "Unsaved changes",
+        "BODY": "Throw away the changes to this move set?"
+      },
+      "DELETE": {
+        "BUTTON": "Delete this set",
+        "TITLE": "Delete move set",
+        "BODY": "Delete {name}? This can't be undone.",
+        "USED": "{count} weapon(s) picked it; they'll go back to automatic."
+      },
+      "RESET": {
+        "BUTTON": "Reset to how it came",
+        "TITLE": "Reset move set",
+        "BODY": "Put {name} back as it came, losing your changes to it?"
+      },
+      "DELETE_MOVE": {
+        "TITLE": "Delete move",
+        "BODY": "Delete {name} from this set?"
+      }
+    }
+  }
+}

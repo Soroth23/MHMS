@@ -1,0 +1,70 @@
+<div class="wms-card wms-role-{{move.role}}">
+
+  <header class="wms-card-head">
+    <img src="{{img}}" alt="">
+    <div>
+      <h3><i class="{{move.icon}}"></i> {{move.name}}</h3>
+      <span class="wms-card-sub">{{weapon}} · {{cost}}{{#if mode}} · {{mode}}{{/if}}</span>
+    </div>
+  </header>
+
+  {{#if move.trigger}}<p class="wms-card-trigger"><strong>{{localize "WMS.CARD.TRIGGER"}}</strong> {{move.trigger}}</p>{{/if}}
+  {{#if move.description}}<p class="wms-card-flavor">{{move.description}}</p>{{/if}}
+
+  {{#if attacks.length}}
+  <ul class="wms-card-attacks">
+    {{#each attacks}}
+    <li class="wms-result-{{result}}">
+      <span class="wms-attack-total" data-tooltip="{{localize 'WMS.CARD.NATURAL'}} {{natural}}">{{total}}</span>
+      {{#if name}}
+      <span class="wms-attack-target">{{name}}{{#if ac}} <small>({{localize "WMS.CARD.AC"}} {{ac}})</small>{{/if}}</span>
+      {{else}}
+      <span class="wms-attack-target"><em>{{localize "WMS.CARD.NO_TARGET"}}</em></span>
+      {{/if}}
+      <span class="wms-attack-result">{{localize (concat "WMS.CARD.RESULTS." result)}}</span>
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if missedAll}}<p class="wms-card-note">{{localize "WMS.CARD.MISSED_ALL"}}</p>{{/if}}
+
+  <ul class="wms-card-facts">
+    {{#if move.range}}<li><i class="fa-solid fa-ruler"></i> {{move.range}}</li>{{/if}}
+    {{#if move.area}}<li><i class="fa-solid fa-bullseye"></i> {{move.area}}</li>{{/if}}
+    {{#if moveFeet}}<li><i class="fa-solid fa-person-running"></i> {{localize "WMS.CARD.MOVE" feet=moveFeet}}</li>{{/if}}
+    {{#if hasDamage}}{{#if damageType}}<li><i class="fa-solid fa-droplet"></i> {{damageType}}</li>{{/if}}{{/if}}
+  </ul>
+
+  {{#if move.effect}}<p class="wms-card-effect">{{move.effect}}</p>{{/if}}
+
+  {{#if resourceChanges.length}}
+  <ul class="wms-card-resources">
+    {{#each resourceChanges}}
+    <li><strong>{{label}}</strong> {{from}} → {{to}} <small>/ {{max}}</small></li>
+    {{/each}}
+  </ul>
+  {{/if}}
+  {{#if spent}}<p class="wms-card-note">{{localize "WMS.CARD.SPENT" amount=spent}}</p>{{/if}}
+  {{#if modeChange}}<p class="wms-card-mode"><i class="fa-solid fa-right-left"></i> {{localize "WMS.CARD.MODE_CHANGE" mode=modeChange}}</p>{{/if}}
+
+  {{#if critSplit}}<p class="wms-card-note">{{localize "WMS.CARD.CRIT_SPLIT"}}</p>{{/if}}
+
+  {{#if save}}
+  <div class="wms-card-buttons">
+    <button type="button" data-wms-action="save">
+      <i class="fa-solid fa-shield-heart"></i> {{localize "WMS.CARD.ROLL_SAVE" ability=save.ability dc=save.dc}}
+    </button>
+    <small>{{localize "WMS.CARD.ON_SAVE"}} {{save.onSave}}</small>
+  </div>
+  {{/if}}
+
+  {{#if condition}}
+  <div class="wms-card-buttons">
+    <button type="button" data-wms-action="condition">
+      <i class="fa-solid fa-person-falling"></i> {{localize "WMS.CARD.APPLY_CONDITION" condition=condition}}
+    </button>
+  </div>
+  {{/if}}
+
+</div>

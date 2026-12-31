@@ -1,0 +1,698 @@
+/* Weapon Move Sets 5e. Colours follow Foundry's light/dark theme through currentColor. */
+
+.wms-move-bar,
+.wms-editor,
+.wms-card,
+.wms-tracker {
+  --wms-action: #c9a227;
+  --wms-bonus: #3f8fd0;
+  --wms-reaction: #b0505a;
+  --wms-line: color-mix(in srgb, currentColor 22%, transparent);
+  --wms-soft: color-mix(in srgb, currentColor 7%, transparent);
+  --wms-faded: color-mix(in srgb, currentColor 60%, transparent);
+}
+
+.wms-hint {
+  color: var(--wms-faded);
+  font-size: 0.85em;
+  margin: 0.2rem 0;
+}
+
+.wms-role-light     { --wms-role: #8a9a5b; }
+.wms-role-heavy     { --wms-role: #c46b2a; }
+.wms-role-utility   { --wms-role: #6a7fa8; }
+.wms-role-reaction  { --wms-role: #b0505a; }
+.wms-role-signature { --wms-role: #c9a227; }
+
+
+/* ---- Pips ------------------------------------------------------------ */
+
+.wms-economy-action   { --wms-pip: var(--wms-action); }
+.wms-economy-bonus    { --wms-pip: var(--wms-bonus); }
+.wms-economy-reaction { --wms-pip: var(--wms-reaction); }
+
+.wms-pips i,
+.wms-tracker-group i {
+  color: var(--wms-pip);
+  margin-right: 2px;
+}
+
+.wms-pips i.spent,
+.wms-tracker-group i.spent {
+  opacity: 0.22;
+}
+
+
+/* ---- Move Bar -------------------------------------------------------- */
+
+.wms-move-bar .window-content {
+  padding: 0;
+}
+
+.wms-bar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.wms-bar-economy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--wms-line);
+}
+
+.wms-economy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.wms-economy-label {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--wms-faded);
+}
+
+.wms-pips {
+  font-size: 1.05em;
+}
+
+.wms-bar-weapons {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem;
+}
+
+.wms-weapon + .wms-weapon {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--wms-line);
+}
+
+.wms-weapon.unequipped {
+  opacity: 0.75;
+}
+
+.wms-weapon-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.wms-weapon-head img {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 4px;
+}
+
+.wms-weapon-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wms-weapon-name small {
+  color: var(--wms-faded);
+}
+
+.wms-weapon-head select {
+  flex: 0 0 45%;
+}
+
+.wms-moves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.wms-move {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: auto;
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  background: var(--wms-soft);
+  border: 1px solid var(--wms-line);
+  border-left: 4px solid var(--wms-role);
+  border-radius: 4px;
+}
+
+.wms-move:hover {
+  background: color-mix(in srgb, var(--wms-role) 18%, transparent);
+}
+
+.wms-move.short {
+  opacity: 0.5;
+}
+
+.wms-move-icon {
+  flex: 0 0 1.6em;
+  text-align: center;
+  color: var(--wms-role);
+  font-size: 1.1em;
+}
+
+.wms-move-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.wms-move-name {
+  font-weight: bold;
+}
+
+.wms-move-summary {
+  font-size: 0.8em;
+  color: var(--wms-faded);
+}
+
+.wms-chips {
+  display: flex;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.wms-chip {
+  font-size: 0.75em;
+  font-weight: bold;
+  padding: 0.05rem 0.35rem;
+  border-radius: 3px;
+  border: 1px solid var(--wms-line);
+  white-space: nowrap;
+}
+
+.wms-chip-action   { background: color-mix(in srgb, var(--wms-action) 30%, transparent); }
+.wms-chip-bonus    { background: color-mix(in srgb, var(--wms-bonus) 30%, transparent); }
+.wms-chip-reaction { background: color-mix(in srgb, var(--wms-reaction) 30%, transparent); }
+
+.wms-bar-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-top: 1px solid var(--wms-line);
+}
+
+.wms-bar-foot .wms-hint {
+  flex: 1;
+  margin: 0;
+}
+
+.wms-bar-foot button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+
+/* ---- Combat tracker -------------------------------------------------- */
+
+.wms-tracker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75em;
+  line-height: 1.2;
+}
+
+.wms-tracker i.clickable {
+  cursor: pointer;
+}
+
+.wms-tracker i.clickable:hover {
+  opacity: 1;
+  text-shadow: 0 0 4px var(--wms-pip);
+}
+
+.wms-hud-button i {
+  pointer-events: none;
+}
+
+
+/* ---- Chat card ------------------------------------------------------- */
+
+.wms-card {
+  border-left: 3px solid var(--wms-role);
+  padding-left: 0.5rem;
+}
+
+.wms-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wms-card-head img {
+  width: 36px;
+  height: 36px;
+  border: none;
+}
+
+.wms-card-head h3 {
+  margin: 0;
+  border: none;
+  font-size: 1.1em;
+}
+
+.wms-card-head h3 i {
+  color: var(--wms-role);
+}
+
+.wms-card-sub {
+  font-size: 0.8em;
+  color: var(--wms-faded);
+}
+
+.wms-card-flavor {
+  font-style: italic;
+  color: var(--wms-faded);
+}
+
+.wms-card-trigger,
+.wms-card-effect,
+.wms-card-note {
+  margin: 0.3rem 0;
+}
+
+.wms-card-note {
+  font-size: 0.85em;
+  color: var(--wms-faded);
+}
+
+.wms-card-attacks {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+}
+
+.wms-card-attacks li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0.3rem;
+  border-radius: 3px;
+}
+
+.wms-card-attacks li + li {
+  border-top: 1px solid var(--wms-line);
+}
+
+.wms-attack-total {
+  flex: 0 0 2.2em;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.wms-attack-target {
+  flex: 1;
+}
+
+.wms-attack-result {
+  font-weight: bold;
+}
+
+.wms-result-hit .wms-attack-result,
+.wms-result-crit .wms-attack-result { color: #3f8f4a; }
+.wms-result-crit { background: color-mix(in srgb, #3f8f4a 15%, transparent); }
+.wms-result-miss .wms-attack-result,
+.wms-result-fumble .wms-attack-result { color: #b0505a; }
+
+.wms-card-facts {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  font-size: 0.85em;
+}
+
+.wms-card-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.3rem 0;
+}
+
+.wms-card-buttons button {
+  flex: 1;
+}
+
+
+/* ---- Editor ---------------------------------------------------------- */
+
+.wms-editor .window-content {
+  padding: 0;
+}
+
+.wms-ed {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  height: 100%;
+}
+
+.wms-ed-list {
+  border-right: 1px solid var(--wms-line);
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.wms-ed-list-buttons {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.wms-ed-list-buttons button:last-child {
+  flex: 0 0 2.2rem;
+}
+
+.wms-ed-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wms-ed-list a {
+  display: flex;
+  flex-direction: column;
+  padding: 0.3rem 0.4rem;
+  border-radius: 4px;
+}
+
+.wms-ed-list a small {
+  color: var(--wms-faded);
+}
+
+.wms-ed-list li.selected a,
+.wms-ed-list a:hover {
+  background: var(--wms-soft);
+}
+
+.wms-ed-list li.selected a {
+  font-weight: bold;
+}
+
+.wms-ed-main {
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem;
+}
+
+.wms-ed-head {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.wms-ed-head button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.wms-ed-name {
+  flex: 1;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.wms-ed-unsaved {
+  display: none;
+  color: var(--wms-reaction);
+  font-size: 0.85em;
+}
+
+.wms-ed-unsaved.shown {
+  display: inline;
+}
+
+.wms-ed-bases {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wms-ed-bases span {
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+.wms-ed-warning {
+  color: var(--wms-reaction);
+}
+
+.wms-ed-moves {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.wms-ed-move {
+  border: 1px solid var(--wms-line);
+  border-left: 4px solid var(--wms-role);
+  border-radius: 4px;
+  padding: 0.4rem 0.5rem;
+}
+
+.wms-ed-move-head {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.wms-ed-move-head button {
+  flex: 0 0 2rem;
+  width: 2rem;
+}
+
+.wms-ed-move-head select {
+  flex: 0 0 9rem;
+}
+
+.wms-ed-move-name {
+  flex: 1;
+  font-weight: bold;
+}
+
+.wms-ed-icon i {
+  color: var(--wms-role);
+}
+
+.wms-ed-cost-text {
+  font-size: 0.85em;
+  color: var(--wms-faded);
+  white-space: nowrap;
+}
+
+.wms-ed-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem 0.6rem;
+  align-items: end;
+}
+
+.wms-ed-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.85em;
+}
+
+.wms-ed-grid label.wms-ed-check {
+  flex-direction: row;
+  align-items: center;
+}
+
+.wms-ed-wide {
+  grid-column: 1 / -1;
+}
+
+.wms-ed-costs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0.2rem 0.5rem 0.4rem;
+  border: 1px solid var(--wms-line);
+  border-radius: 4px;
+}
+
+.wms-ed-costs label {
+  flex: 1;
+}
+
+.wms-ed-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.wms-ed-add button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+
+/* ---- Weapon resources and modes -------------------------------------- */
+
+.wms-weapon-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin: 0 0 0.4rem;
+  padding: 0.3rem 0.4rem;
+  background: var(--wms-soft);
+  border-radius: 4px;
+}
+
+.wms-modes {
+  display: flex;
+}
+
+.wms-mode {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  padding: 0.1rem 0.6rem;
+  border-radius: 0;
+  font-size: 0.85em;
+}
+
+.wms-mode:first-child { border-radius: 4px 0 0 4px; }
+.wms-mode:last-child { border-radius: 0 4px 4px 0; }
+
+.wms-mode.active {
+  background: var(--wms-action);
+  color: #1b1b1b;
+  font-weight: bold;
+}
+
+.wms-resource {
+  display: flex;
+  flex-direction: column;
+}
+
+.wms-res-pips i {
+  color: var(--wms-bonus);
+  margin-right: 2px;
+}
+
+.wms-res-pips i.spent {
+  opacity: 0.22;
+}
+
+.wms-res-pips i[data-action] {
+  cursor: pointer;
+}
+
+.wms-reset {
+  flex: 0 0 1.8rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-left: auto;
+  padding: 0;
+}
+
+.wms-move.other-mode {
+  opacity: 0.4;
+}
+
+.wms-res-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-top: 0.15rem;
+}
+
+.wms-res-chip {
+  font-size: 0.7em;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+  border: 1px solid var(--wms-line);
+}
+
+.wms-res-chip.gain  { background: color-mix(in srgb, #3f8f4a 25%, transparent); }
+.wms-res-chip.spend { background: color-mix(in srgb, var(--wms-reaction) 25%, transparent); }
+.wms-res-chip.mode,
+.wms-res-chip.mode-tag { background: color-mix(in srgb, var(--wms-action) 25%, transparent); }
+
+.wms-card-resources {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+.wms-card-mode {
+  font-weight: bold;
+  margin: 0.3rem 0;
+}
+
+.wms-ed-state {
+  margin: 0.5rem 0;
+  border: 1px solid var(--wms-line);
+  border-radius: 4px;
+}
+
+.wms-ed-res-row {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.wms-ed-res-row label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85em;
+}
+
+.wms-ed-res-row label:first-child {
+  flex: 1;
+}
+
+.wms-ed-res-row label.wms-ed-check {
+  flex-direction: row;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.wms-ed-res-row button {
+  flex: 0 0 2rem;
+  width: 2rem;
+}
+
+.wms-ed-id {
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.wms-ed-move-state {
+  flex-wrap: wrap;
+}
+
+.wms-ed-move-state label {
+  flex: 1 1 8rem;
+}

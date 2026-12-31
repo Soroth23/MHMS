@@ -1,0 +1,201 @@
+<div class="wms-ed">
+
+  <aside class="wms-ed-list">
+    <div class="wms-ed-list-buttons">
+      <button type="button" data-action="newSet"><i class="fa-solid fa-plus"></i> {{localize "WMS.EDITOR.NEW"}}</button>
+      <button type="button" data-action="importSet" data-tooltip="{{localize 'WMS.EDITOR.IMPORT'}}"><i class="fa-solid fa-file-import"></i></button>
+    </div>
+    <ul>
+      {{#each sets}}
+      <li class="{{#if selected}}selected{{/if}}">
+        <a data-action="selectSet" data-key="{{key}}">
+          <span>{{label}}</span>
+          <small>{{tag}} · {{count}}</small>
+        </a>
+      </li>
+      {{/each}}
+    </ul>
+  </aside>
+
+  <section class="wms-ed-main">
+    {{#if draft}}
+
+    <header class="wms-ed-head">
+      <input class="wms-ed-name" type="text" data-field="label" value="{{draft.label}}"
+             placeholder="{{localize 'WMS.EDITOR.NAME'}}" aria-label="{{localize 'WMS.EDITOR.NAME'}}">
+      <span class="wms-ed-unsaved {{#if dirty}}shown{{/if}}">{{localize "WMS.EDITOR.UNSAVED"}}</span>
+      <button type="button" class="wms-ed-revert" data-action="revert" {{#unless dirty}}disabled{{/unless}}
+              data-tooltip="{{localize 'WMS.EDITOR.REVERT'}}"><i class="fa-solid fa-rotate-left"></i></button>
+      <button type="button" data-action="duplicateSet" data-tooltip="{{localize 'WMS.EDITOR.DUPLICATE'}}"><i class="fa-solid fa-copy"></i></button>
+      <button type="button" data-action="exportSet" data-tooltip="{{localize 'WMS.EDITOR.EXPORT'}}"><i class="fa-solid fa-file-export"></i></button>
+      {{#if draft.builtIn}}
+      {{#if draft.edited}}<button type="button" data-action="resetSet" data-tooltip="{{localize 'WMS.EDITOR.RESET.BUTTON'}}"><i class="fa-solid fa-clock-rotate-left"></i></button>{{/if}}
+      {{else}}
+      <button type="button" data-action="deleteSet" data-tooltip="{{localize 'WMS.EDITOR.DELETE.BUTTON'}}"><i class="fa-solid fa-trash"></i></button>
+      {{/if}}
+      <button type="button" class="wms-ed-save" data-action="save" {{#unless dirty}}disabled{{/unless}}>
+        <i class="fa-solid fa-floppy-disk"></i> {{localize "WMS.EDITOR.SAVE"}}
+      </button>
+    </header>
+
+    {{#if draft.builtIn}}<p class="wms-hint">{{localize "WMS.EDITOR.BUILT_IN_HINT"}}</p>{{/if}}
+    {{#if draft.usedBy}}<p class="wms-hint">{{localize "WMS.EDITOR.USED_BY" count=draft.usedBy}}</p>{{/if}}
+
+    <label class="wms-ed-bases">
+      <span>{{localize "WMS.EDITOR.BASE_ITEMS"}}</span>
+      <input type="text" data-field="baseItems" value="{{draft.baseItemsText}}" placeholder="longsword, rapier">
+    </label>
+    <p class="wms-hint" data-tooltip="{{baseWeapons}}">{{localize "WMS.EDITOR.BASE_ITEMS_HINT"}}</p>
+    {{#if draft.unknownBases.length}}
+    <p class="wms-ed-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "WMS.EDITOR.UNKNOWN_BASES"}} {{#each draft.unknownBases}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{/if}}
+
+    {{!-- Charges, energy, phials ... and modes like sword / axe --}}
+    <fieldset class="wms-ed-state">
+      <legend>{{localize "WMS.EDITOR.RESOURCES.TITLE"}}</legend>
+      <p class="wms-hint">{{localize "WMS.EDITOR.RESOURCES.HINT"}}</p>
+      {{#each draft.resources}}
+      <div class="wms-ed-res-row">
+        <label>{{localize "WMS.EDITOR.RESOURCES.NAME"}}
+          <input type="text" data-field="resources.{{index}}.label" data-rerender="true" value="{{label}}"></label>
+        <label>{{localize "WMS.EDITOR.RESOURCES.MAX"}}
+          <input type="number" min="1" max="20" step="1" data-field="resources.{{index}}.max" data-dtype="Number" data-rerender="true" value="{{max}}"></label>
+        <label>{{localize "WMS.EDITOR.RESOURCES.ICON"}}
+          <input type="text" data-field="resources.{{index}}.icon" value="{{icon}}"></label>
+        <label class="wms-ed-check" data-tooltip="{{localize 'WMS.EDITOR.RESOURCES.KEEP_HINT'}}">
+          <input type="checkbox" data-field="resources.{{index}}.keep" {{#if keep}}checked{{/if}}> {{localize "WMS.EDITOR.RESOURCES.KEEP"}}</label>
+        <code class="wms-ed-id" data-tooltip="{{localize 'WMS.EDITOR.RESOURCES.ID_HINT'}}">@res.{{id}}</code>
+        <button type="button" data-action="removeResource" data-index="{{index}}" aria-label="{{localize 'WMS.EDITOR.RESOURCES.REMOVE'}}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      {{/each}}
+      {{#each draft.modes}}
+      <div class="wms-ed-res-row">
+        <label>{{localize "WMS.EDITOR.MODES.NAME"}}{{#if @first}} <small>({{localize "WMS.EDITOR.MODES.START"}})</small>{{/if}}
+          <input type="text" data-field="modes.{{index}}.label" data-rerender="true" value="{{label}}"></label>
+        <button type="button" data-action="removeMode" data-index="{{index}}" aria-label="{{localize 'WMS.EDITOR.MODES.REMOVE'}}"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      {{/each}}
+      <div class="wms-ed-add">
+        <button type="button" data-action="addResource"><i class="fa-solid fa-plus"></i> {{localize "WMS.EDITOR.RESOURCES.ADD"}}</button>
+        <button type="button" data-action="addMode"><i class="fa-solid fa-plus"></i> {{localize "WMS.EDITOR.MODES.ADD"}}</button>
+      </div>
+    </fieldset>
+
+    <p class="wms-hint">{{localize "WMS.EDITOR.FORMULA_HINT"}}</p>
+
+    <ol class="wms-ed-moves">
+      {{#each draft.moves}}
+      <li class="wms-ed-move wms-role-{{role}}" data-move-index="{{index}}">
+
+        <div class="wms-ed-move-head">
+          <button type="button" class="wms-ed-icon" data-action="pickIcon" data-tooltip="{{localize 'WMS.EDITOR.ICON.TITLE'}}"><i class="{{icon}}"></i></button>
+          <input class="wms-ed-move-name" type="text" data-move="{{index}}" data-field="name" value="{{name}}"
+                 placeholder="{{localize 'WMS.EDITOR.FIELDS.NAME'}}">
+          <select data-move="{{index}}" data-field="role" aria-label="{{localize 'WMS.EDITOR.FIELDS.ROLE'}}">
+            {{#each roles}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+          <span class="wms-ed-cost-text">{{costText}}</span>
+          <button type="button" data-action="shiftMove" data-dir="up" {{#if first}}disabled{{/if}} aria-label="{{localize 'WMS.EDITOR.UP'}}"><i class="fa-solid fa-arrow-up"></i></button>
+          <button type="button" data-action="shiftMove" data-dir="down" {{#if last}}disabled{{/if}} aria-label="{{localize 'WMS.EDITOR.DOWN'}}"><i class="fa-solid fa-arrow-down"></i></button>
+          <button type="button" data-action="deleteMove" aria-label="{{localize 'WMS.EDITOR.DELETE_MOVE.TITLE'}}"><i class="fa-solid fa-trash"></i></button>
+        </div>
+
+        <div class="wms-ed-grid">
+          <fieldset class="wms-ed-costs">
+            <legend>{{localize "WMS.EDITOR.FIELDS.COST"}}</legend>
+            {{#each costs}}
+            <label>{{label}}
+              <input type="number" min="0" max="10" step="1" data-move="{{../index}}" data-field="cost.{{kind}}" data-dtype="Number" data-rerender="true" value="{{value}}"></label>
+            {{/each}}
+          </fieldset>
+
+          <label class="wms-ed-check">
+            <input type="checkbox" data-move="{{index}}" data-field="attack" {{#if attack}}checked{{/if}}>
+            {{localize "WMS.EDITOR.FIELDS.ATTACK"}}
+          </label>
+          <label>{{localize "WMS.EDITOR.FIELDS.ATTACK_BONUS"}}
+            <input type="text" data-move="{{index}}" data-field="attackBonus" value="{{attackBonus}}" placeholder="2"></label>
+          <label>{{localize "WMS.EDITOR.FIELDS.DAMAGE"}}
+            <input type="text" data-move="{{index}}" data-field="damage" value="{{damage}}" placeholder="@damage + @mod"></label>
+          <label>{{localize "WMS.EDITOR.FIELDS.DAMAGE_TYPE"}}
+            <select data-move="{{index}}" data-field="damageType">
+              {{#each damageTypes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select></label>
+
+          <label>{{localize "WMS.EDITOR.FIELDS.SAVE"}}
+            <select data-move="{{index}}" data-field="save.ability">
+              {{#each abilities}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select></label>
+          <label>{{localize "WMS.EDITOR.FIELDS.SAVE_DC"}}
+            <input type="text" data-move="{{index}}" data-field="save.dc" value="{{save.dc}}" placeholder="8 + @prof + @mod"></label>
+          <label>{{localize "WMS.EDITOR.FIELDS.ON_SAVE"}}
+            <select data-move="{{index}}" data-field="save.onSave">
+              {{#each onSaves}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select></label>
+          <label>{{localize "WMS.EDITOR.FIELDS.CONDITION"}}
+            <select data-move="{{index}}" data-field="condition">
+              {{#each conditions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select></label>
+
+          <label>{{localize "WMS.EDITOR.FIELDS.MOVE"}}
+            <input type="number" min="0" step="5" data-move="{{index}}" data-field="move" data-dtype="Number" value="{{move}}"></label>
+          <label>{{localize "WMS.EDITOR.FIELDS.RANGE"}}
+            <input type="text" data-move="{{index}}" data-field="range" value="{{range}}" placeholder="{{localize 'WMS.EDITOR.PLACEHOLDERS.RANGE'}}"></label>
+          <label>{{localize "WMS.EDITOR.FIELDS.AREA"}}
+            <input type="text" data-move="{{index}}" data-field="area" value="{{area}}" placeholder="{{localize 'WMS.EDITOR.PLACEHOLDERS.AREA'}}"></label>
+
+          {{#if ../draft.hasState}}
+          <fieldset class="wms-ed-costs wms-ed-move-state">
+            <legend>{{localize "WMS.EDITOR.MOVE_STATE"}}</legend>
+            {{#if ../draft.modes.length}}
+            <label>{{localize "WMS.EDITOR.FIELDS.MODE"}}
+              <select data-move="{{index}}" data-field="mode">
+                {{#each modeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select></label>
+            <label>{{localize "WMS.EDITOR.FIELDS.SWITCH_TO"}}
+              <select data-move="{{index}}" data-field="switchTo">
+                {{#each switchOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select></label>
+            {{/if}}
+            {{#each resourceRows}}
+            <label>{{localize "WMS.EDITOR.FIELDS.GAIN" resource=label}}
+              <input type="text" data-move="{{../index}}" data-field="gain.{{id}}" value="{{gain}}" placeholder="0"></label>
+            <label>{{localize "WMS.EDITOR.FIELDS.SPEND" resource=label}}
+              <input type="number" min="0" step="1" data-move="{{../index}}" data-field="spend.{{id}}" data-dtype="Number" value="{{spend}}"></label>
+            {{/each}}
+            {{#if resourceRows.length}}
+            <label>{{localize "WMS.EDITOR.FIELDS.SPEND_ALL"}}
+              <select data-move="{{index}}" data-field="spendAll.id">
+                {{#each spendAllOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select></label>
+            <label>{{localize "WMS.EDITOR.FIELDS.SPEND_ALL_MIN"}}
+              <input type="number" min="0" step="1" data-move="{{index}}" data-field="spendAll.min" data-dtype="Number" value="{{spendAllMin}}"></label>
+            {{/if}}
+          </fieldset>
+          {{/if}}
+
+          <label class="wms-ed-wide">{{localize "WMS.EDITOR.FIELDS.TRIGGER"}}
+            <input type="text" data-move="{{index}}" data-field="trigger" value="{{trigger}}" placeholder="{{localize 'WMS.EDITOR.PLACEHOLDERS.TRIGGER'}}"></label>
+          <label class="wms-ed-wide">{{localize "WMS.EDITOR.FIELDS.EFFECT"}}
+            <input type="text" data-move="{{index}}" data-field="effect" value="{{effect}}" placeholder="{{localize 'WMS.EDITOR.PLACEHOLDERS.EFFECT'}}"></label>
+          <label class="wms-ed-wide">{{localize "WMS.EDITOR.FIELDS.DESCRIPTION"}}
+            <textarea data-move="{{index}}" data-field="description" rows="2">{{description}}</textarea></label>
+        </div>
+
+      </li>
+      {{/each}}
+    </ol>
+
+    <div class="wms-ed-add">
+      <span>{{localize "WMS.EDITOR.ADD"}}</span>
+      {{#each roles}}
+      <button type="button" data-action="addMove" data-role="{{value}}"><i class="fa-solid fa-plus"></i> {{label}}</button>
+      {{/each}}
+    </div>
+
+    {{else}}
+    <p class="wms-hint">{{localize "WMS.EDITOR.EMPTY"}}</p>
+    {{/if}}
+  </section>
+
+</div>

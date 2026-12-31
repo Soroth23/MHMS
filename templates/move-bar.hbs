@@ -1,0 +1,113 @@
+<div class="wms-bar">
+
+  {{!-- What's left this turn --}}
+  <section class="wms-bar-economy">
+    {{#if inCombat}}
+    {{#each economy}}
+    <div class="wms-economy wms-economy-{{kind}}" data-tooltip="{{label}}: {{left}} / {{max}}">
+      <span class="wms-economy-label">{{label}}</span>
+      <span class="wms-pips">
+        {{#each pips}}<i class="{{../icon}} {{#if full}}full{{else}}spent{{/if}}"></i>{{/each}}
+      </span>
+    </div>
+    {{/each}}
+    {{else}}
+    <p class="wms-hint">{{localize "WMS.BAR.NOT_IN_COMBAT"}}</p>
+    {{/if}}
+  </section>
+
+  <section class="wms-bar-weapons">
+    {{#each weapons}}
+    <article class="wms-weapon {{#unless equipped}}unequipped{{/unless}}" data-weapon-id="{{id}}">
+
+      <header class="wms-weapon-head">
+        <img src="{{img}}" alt="">
+        <div class="wms-weapon-name">
+          <strong>{{name}}</strong>
+          {{#unless equipped}}<small>{{localize "WMS.BAR.UNEQUIPPED"}}</small>{{/unless}}
+        </div>
+        {{#if ../canEdit}}
+        <select data-moveset-for="{{id}}" aria-label="{{localize 'WMS.BAR.CHOOSE_SET'}}" data-tooltip="{{localize 'WMS.BAR.CHOOSE_SET'}}">
+          {{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        {{else}}
+        <span class="wms-set-name">{{setLabel}}</span>
+        {{/if}}
+      </header>
+
+      {{#if state}}
+      <div class="wms-weapon-state">
+        {{#if state.modes.length}}
+        <div class="wms-modes" role="group" aria-label="{{localize 'WMS.BAR.MODE'}}">
+          {{#each state.modes}}
+          <button type="button" class="wms-mode {{#if active}}active{{/if}}" data-action="setMode" data-mode="{{id}}"
+                  aria-pressed="{{#if active}}true{{else}}false{{/if}}" {{#unless ../../canEdit}}disabled{{/unless}}>{{label}}</button>
+          {{/each}}
+        </div>
+        {{/if}}
+        {{#each state.resources}}
+        <div class="wms-resource" data-tooltip="{{label}}: {{value}} / {{max}}">
+          <span class="wms-economy-label">{{label}}</span>
+          <span class="wms-res-pips">
+            {{#each pips}}<i class="{{../icon}} {{#if full}}full{{else}}spent{{/if}}" {{#if ../../../canEdit}}data-action="setResource" data-resource="{{../id}}" data-index="{{index}}"{{/if}}></i>{{/each}}
+          </span>
+        </div>
+        {{/each}}
+        {{#if ../canEdit}}
+        <button type="button" class="wms-reset" data-action="resetWeapon" data-tooltip="{{localize 'WMS.BAR.RESET'}}"
+                aria-label="{{localize 'WMS.BAR.RESET'}}"><i class="fa-solid fa-rotate-left"></i></button>
+        {{/if}}
+      </div>
+      {{/if}}
+
+      {{#if moves.length}}
+      <ul class="wms-moves">
+        {{#each moves}}
+        <li>
+          <button type="button" class="wms-move wms-role-{{role}} {{#if short}}short{{/if}} {{#if otherMode}}other-mode{{/if}}" data-action="useMove" data-move-id="{{id}}"
+                  data-tooltip="{{tooltip}}" data-tooltip-direction="LEFT">
+            <i class="wms-move-icon {{icon}}"></i>
+            <span class="wms-move-text">
+              <span class="wms-move-name">{{name}}</span>
+              <span class="wms-move-summary">{{summary}}</span>
+              {{#if resourceChips.length}}
+              <span class="wms-res-chips">{{#if modeTag}}<span class="wms-res-chip mode-tag">{{modeTag}}</span>{{/if}}{{#each resourceChips}}<span class="wms-res-chip {{kind}}">{{text}}</span>{{/each}}</span>
+              {{else if modeTag}}
+              <span class="wms-res-chips"><span class="wms-res-chip mode-tag">{{modeTag}}</span></span>
+              {{/if}}
+            </span>
+            <span class="wms-chips">
+              {{#each chips}}<span class="wms-chip wms-chip-{{kind}}">{{count}} {{label}}</span>{{/each}}
+              {{#if free}}<span class="wms-chip">{{localize "WMS.ECONOMY.FREE"}}</span>{{/if}}
+            </span>
+          </button>
+        </li>
+        {{/each}}
+      </ul>
+      {{else}}
+      <p class="wms-hint">{{localize "WMS.BAR.NO_MOVES"}}</p>
+      {{/if}}
+
+    </article>
+    {{else}}
+    <p class="wms-hint">{{localize "WMS.BAR.NO_WEAPONS"}}</p>
+    {{/each}}
+  </section>
+
+  <footer class="wms-bar-foot">
+    {{#if hiddenCount}}
+    <button type="button" data-action="toggleUnequipped">
+      <i class="fa-solid fa-eye"></i> {{localize "WMS.BAR.SHOW_UNEQUIPPED" count=hiddenCount}}
+    </button>
+    {{else if showUnequipped}}
+    <button type="button" data-action="toggleUnequipped">
+      <i class="fa-solid fa-eye-slash"></i> {{localize "WMS.BAR.HIDE_UNEQUIPPED"}}
+    </button>
+    {{/if}}
+    <span class="wms-hint">{{localize "WMS.BAR.KEYS_HINT"}}</span>
+    {{#if isGM}}
+    <button type="button" data-action="editSets"><i class="fa-solid fa-pen-ruler"></i> {{localize "WMS.EDITOR.OPEN"}}</button>
+    {{/if}}
+  </footer>
+
+</div>

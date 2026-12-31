@@ -1,0 +1,39 @@
+{
+    "id": "weapon-movesets-5e",
+    "title": "Weapon Move Sets 5e",
+    "description": "Editable weapon move sets for D&D 5e, built on an action economy of 5 actions, 2 bonus actions and 3 reactions a turn. Each weapon gets a set of moves (light, heavy, bonus-action and reaction moves, and a signature). Moves roll their attacks, damage and saves from the character, and spend the right actions in combat.",
+    "version": "0.2.0",
+    "compatibility": {
+        "minimum": "13",
+        "verified": "13"
+    },
+    "authors": [
+        {
+            "name": "Eli Stafford"
+        }
+    ],
+    "relationships": {
+        "systems": [
+            {
+                "id": "dnd5e",
+                "type": "system",
+                "compatibility": {
+                    "minimum": "5.0.0"
+                }
+            }
+        ]
+    },
+    "esmodules": [
+        "scripts/main.mjs"
+    ],
+    "styles": [
+        "styles/movesets.css"
+    ],
+    "languages": [
+        {
+            "lang": "en",
+            "name": "English",
+            "path": "lang/en.json"
+        }
+    ]
+}
